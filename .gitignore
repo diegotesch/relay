@@ -1,0 +1,41 @@
+# deps & build
+node_modules/
+dist/
+coverage/
+.pnpm-store/
+.nx/
+*.tsbuildinfo
+
+# env (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# keys & credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+*service-account*.json
+credentials*.json
+
+# logs & OS/editor
+*.log
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code personal settings (shared settings.json stays tracked)
+.claude/settings.local.json
+
+.angular
+
+__screenshots__/
+vitest.config.*.timestamp*
+.vitest
+
+# personal English practice notes (kept locally, not published)
+docs/english/

@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      NX_DAEMON: 'false'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      # pnpm version comes from devEngines in package.json
+      - name: Enable pnpm
+        run: corepack enable
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: |
+          pnpm exec tsc -p apps/web/tsconfig.app.json --noEmit
+          pnpm exec tsc -p apps/api/tsconfig.app.json --noEmit
+          pnpm exec tsc -p libs/shared/contracts/tsconfig.lib.json --noEmit
+
+      - name: Lint, test and build
+        run: pnpm exec nx run-many -t lint test build --outputStyle=static

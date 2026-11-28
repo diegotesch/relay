@@ -1,0 +1,14 @@
+# Add files here to ignore them from prettier formatting
+/dist
+/coverage
+/.nx/cache
+/.nx/workspace-data
+pnpm-lock.yaml
+.angular
+
+# Prose and agent config: formatted by hand, not by Prettier
+/docs
+/.claude
+CLAUDE.md
+KICKOFF.md
+README.md
